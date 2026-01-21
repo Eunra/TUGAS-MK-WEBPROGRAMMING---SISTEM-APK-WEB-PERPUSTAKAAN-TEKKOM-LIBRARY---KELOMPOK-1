@@ -1,0 +1,35 @@
+# Query: :find
+# ContextLines: 1
+
+7 results - 3 files
+
+app\Http\Controllers\BookController.php:
+  47      {
+  48:         $book = Book::findOrFail($id);
+  49          $categories = category::all();
+
+  56      {
+  57:         book::findOrFail($id)->delete();
+  58          return redirect('/books')->with('success', 'book berhasil dihapus');
+
+app\Http\Controllers\CategoryController.php:
+  34      {
+  35:         $category = category::findOrFail($id);
+  36          return view('categories.edit', compact('category'));
+
+  44  
+  45:         category::findOrFail($id)
+  46              ->update($request->all());
+
+  53      {
+  54:         category::findOrFail($id)->delete();
+  55  
+
+app\Http\Controllers\PeminjamanController.php:
+  32  
+  33:         $book = book::findOrFail($request->book_id);
+  34  
+
+  53      {
+  54:         $peminjaman = Peminjaman::findOrFail($id);
+  55  

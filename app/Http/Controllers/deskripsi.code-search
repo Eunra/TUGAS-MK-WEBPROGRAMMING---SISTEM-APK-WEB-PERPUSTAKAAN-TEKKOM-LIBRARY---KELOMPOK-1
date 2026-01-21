@@ -1,0 +1,61 @@
+# Query: deskripsi
+# ContextLines: 1
+
+17 results - 6 files
+
+app\Http\Controllers\CategoryController.php:
+  24              'nama_kategori' => 'required',
+  25:             'deskripsi' => 'nullable',
+  26          ]);
+
+  29              'nama_kategori' => $request->nama_kategori,
+  30:             'deskripsi' => $request->deskripsi,
+  31          ]);
+
+  48              'nama_kategori' => 'required',
+  49:             'deskripsi' => 'nullable',
+  50          ]);
+
+  54              'nama_kategori' => $request->nama_kategori,
+  55:     
+  56          ]);
+
+app\Models\Category.php:
+  13          'nama',
+  14:         'deskripsi',
+  15      ];
+
+database\migrations\2026_01_13_152647_add_deskripsi_to_categories_table.php:
+  14          Schema::table('categories', function (Blueprint $table) {
+  15:             $table->text('deskripsi')->nullable();
+  16          });
+
+  21          Schema::table('categories', function (Blueprint $table) {
+  22:             $table->dropColumn('deskripsi');
+  23          });
+
+resources\views\categories\create.blade.php:
+  27                  <div class="mb-3">
+  28:                     <label class="form-label">Deskripsi</label>
+  29:                     <textarea name="deskripsi"
+  30                                class="form-control"
+  31                                rows="3"
+  32:                               placeholder="Opsional">{{ old('deskripsi') }}</textarea>
+  33                  </div>
+
+resources\views\categories\edit.blade.php:
+  24                  <div class="mb-3">
+  25:                     <label class="form-label">Deskripsi</label>
+  26:                     <textarea name="deskripsi"
+  27                                class="form-control"
+  28:                               rows="3">{{ $category->deskripsi }}</textarea>
+  29                  </div>
+
+resources\views\categories\index.blade.php:
+  25                          <th>Nama Kategori</th>
+  26:                         <th>Deskripsi</th>
+  27                          <th width="20%">Aksi</th>
+
+  38                              </td>
+  39:                             <td>{{ $cat->deskripsi ?? '-' }}</td>
+  40                              <td class="text-center">
